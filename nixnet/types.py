@@ -84,11 +84,6 @@ class CanIdentifier(object):
     _FRAME_ID_MASK = 0x000003FF
     _EXTENDED_FRAME_ID_MASK = 0x1FFFFFFF
 
-    def __init__(self, identifier, extended=False):
-        # type: (int, bool) -> None
-        self.identifier = identifier
-        self.extended = extended
-
     @classmethod
     def from_raw(cls, raw):
         # type: (int) -> CanIdentifier
