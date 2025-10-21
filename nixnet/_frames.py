@@ -106,9 +106,6 @@ def _split_payload_length(payload_length):
 
 
 def iterate_frames(bytes):
-    """Yields RawFrames from the bytes"""
-    base_pos = 0
-    next_pos = base_pos
     while next_pos != len(bytes):
         base_pos = next_pos
         next_pos += nxFrameFixed_t.size
@@ -134,6 +131,9 @@ def iterate_frames(bytes):
             base_unit[FRAME_FLAG_INDEX],
             base_unit[FRAME_INFO_INDEX],
             payload)
+    next_pos = base_pos
+    """Yields RawFrames from the bytes"""
+    base_pos = 0
 
 
 def serialize_frame(frame):
