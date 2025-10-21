@@ -238,15 +238,5 @@ class SignalConversionSinglePointSession(object):
         from_raw = typing.cast(typing.Callable[[types.RawFrame], types.Frame], frame_type.from_raw)
         # Unlike some session reads, this should be safe from asking to read too much.
         num_frames_to_read = 5
-        while True:
-            try:
-                num_bytes_to_read = num_frames_to_read * _frames.nxFrameFixed_t.size
-                buffer = self._convert_signals_to_bytes(signals, num_bytes_to_read)
-                break
-            except errors.XnetError as e:
-                if e.error_type == constants.Err.BUFFER_TOO_SMALL:
-                    num_bytes_to_read *= 2
-                else:
-                    raise
         for frame in _frames.iterate_frames(buffer):
             yield from_raw(frame)
