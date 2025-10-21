@@ -88,9 +88,6 @@ class SignalConversionSinglePointSession(object):
     def __enter__(self):
         return self
 
-    def __exit__(self, type, value, traceback):
-        self.close()
-
     def __eq__(self, other):
         if isinstance(other, self.__class__):
             return self._handle == typing.cast(SignalConversionSinglePointSession, other._handle)
@@ -129,12 +126,6 @@ class SignalConversionSinglePointSession(object):
         # type: () -> session_signals.Signals
         """:any:`nixnet._session.signals.Signals`: Operate on session's signals"""
         return self._signals
-
-    @property
-    def j1939(self):
-        # type: () -> session_j1939.J1939
-        """:any:`nixnet._session.j1939.J1939`: Returns the J1939 configuration object for the session."""
-        return self._j1939
 
     @property
     def application_protocol(self):
